@@ -23,18 +23,16 @@
 
 ## how to install
 
-### run file
-1. download the `main.py` file
-2. run `python main.py` with flags and args
-
 ### download executable
 1. download the midi-enc executable in releases
-2. run `midi-enc` with flags and args
+2. run `midi-enc.exe` with flags and args
+3. optionally add `midi-enc.exe` into Path
 
 ### build
 1. clone this repository
-2. run `pip install -e .`
-2. run `midi-enc` with flags and args
+2. download python
+3. run `pip install -e .`
+4. run `midi-enc` with flags and args
 
 ## usage
 
