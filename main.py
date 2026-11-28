@@ -150,8 +150,8 @@ def revert(file, output):
 def main():
     parser = argparse.ArgumentParser()
 
-    parser.add_argument("file", type=Path)
-    parser.add_argument("-e", "--encode", action="store_true")
+    #parser.add_argument("file", type=Path)
+    parser.add_argument("-e", "--encode", type=Path)
     parser.add_argument("-d", "--decode", action="store_true")
     parser.add_argument("-o", "--output", type=Path)
     parser.add_argument("-I", "--inst", type=int)
@@ -159,21 +159,26 @@ def main():
 
     args = parser.parse_args()
 
-    if args.file and args.file.exists():
-        if args.encode:
+    
+    if args.encode:
+        if args.encode.exists():
             inst = args.inst if args.inst else 1
             delta = args.delta if args.delta else 5
 
             inst = 65535 if inst > 65535 else inst
 
-            convert(args.file, args.output, inst, delta)
-        if args.decode:
-            if args.file.name[-4:] == ".mid":
-                revert(args.file, args.output)
+            convert(args.encode, args.output, inst, delta)
+        else:
+            print("invalid file")
+    elif args.decode:
+        if args.decode.exists():
+            if args.decode.name[-4:] == ".mid":
+                revert(args.decode, args.output)
             else:
                 print("file is not a midi file")
-    else:
-        print("invalid file")
+        else:
+            print("invalid file")
+
 
 if __name__ == "__main__":
     main()
