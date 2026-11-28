@@ -152,7 +152,7 @@ def main():
 
     #parser.add_argument("file", type=Path)
     parser.add_argument("-e", "--encode", type=Path)
-    parser.add_argument("-d", "--decode", action="store_true")
+    parser.add_argument("-d", "--decode", type=Path)
     parser.add_argument("-o", "--output", type=Path)
     parser.add_argument("-I", "--inst", type=int)
     parser.add_argument("-l", "--delta", type=int)
